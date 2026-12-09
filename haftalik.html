@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutinim - Haftalık Rutin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ust-menu">
+        <div class="ust-menu-ic">
+            <a href="index.html" class="logo">Rutin<span>im</span></a>
+            <nav class="menu">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="gunluk.html">Günlük Program</a>
+                <a href="haftalik.html">Haftalık Rutin</a>
+                <a href="istatistik.html">İstatistikler</a>
+                <button type="button" id="temaButonu" class="tema-butonu"></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="icerik">
+
+        <div class="sayfa-basligi">
+            <h1>Haftalık Rutin</h1>
+            <p>Her gün tekrar eden işlerini ekle. İşaretler her pazartesi otomatik olarak sıfırlanır.</p>
+        </div>
+
+        <!-- Haftalık ilerleme -->
+        <section class="kart">
+            <h2>Bu Haftanın Rutinleri</h2>
+            <div class="ilerleme">
+                <div class="ilerleme-dolu" id="rutinCubuk"></div>
+            </div>
+            <p class="kucuk-yazi" id="rutinOzet"></p>
+        </section>
+
+        <!-- Aynı rutini birden fazla güne tek seferde ekleme -->
+        <section class="kart">
+            <h2>Birden Fazla Güne Rutin Ekle</h2>
+            <form class="form" id="cokluGunFormu">
+                <div class="form-satir">
+                    <div>
+                        <label for="cokluBaslik">Rutin adı</label>
+                        <input type="text" id="cokluBaslik" placeholder="Örn: Spor" maxlength="60">
+                    </div>
+                    <div>
+                        <label for="cokluSaat">Saat</label>
+                        <input type="time" id="cokluSaat">
+                    </div>
+                </div>
+                <div>
+                    <label>Günler</label>
+                    <!-- 7 gün kutucuğu JavaScript ile oluşturulur -->
+                    <div class="gun-secimleri" id="gunSecimleri"></div>
+                </div>
+                <div class="buton-grup">
+                    <button type="submit" class="buton">Seçili Günlere Ekle</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 7 günün kartları JavaScript ile bu alanın içine oluşturulur -->
+        <section class="hafta-izgara" id="haftaIzgara"></section>
+
+    </main>
+
+    <footer class="alt-bilgi">Rutinim - Günlük Program ve Haftalık Rutin Takibi</footer>
+
+    <script src="js/ortak.js"></script>
+    <script src="js/haftalik.js"></script>
+</body>
+</html>

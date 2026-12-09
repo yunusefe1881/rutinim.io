@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutinim - Günlük Program</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ust-menu">
+        <div class="ust-menu-ic">
+            <a href="index.html" class="logo">Rutin<span>im</span></a>
+            <nav class="menu">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="gunluk.html">Günlük Program</a>
+                <a href="haftalik.html">Haftalık Rutin</a>
+                <a href="istatistik.html">İstatistikler</a>
+                <button type="button" id="temaButonu" class="tema-butonu"></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="icerik">
+
+        <div class="sayfa-basligi">
+            <h1>Günlük Program</h1>
+            <p>Görevlerini ekle, saatini belirle ve bitirdiklerini işaretle.</p>
+        </div>
+
+        <div class="iki-sutun">
+
+            <!-- Görev ekleme / düzenleme formu -->
+            <section class="kart">
+                <h2 id="formBaslik">Yeni Görev Ekle</h2>
+                <form class="form" id="gorevFormu">
+                    <div>
+                        <label for="gorevBaslik">Başlık *</label>
+                        <input type="text" id="gorevBaslik" placeholder="Örn: Matematik ödevi" maxlength="80" required>
+                    </div>
+                    <div>
+                        <label for="gorevAciklama">Açıklama</label>
+                        <textarea id="gorevAciklama" placeholder="İstersen kısa bir not yaz" maxlength="250"></textarea>
+                    </div>
+                    <div class="form-satir">
+                        <div>
+                            <label for="gorevTarih">Tarih</label>
+                            <input type="date" id="gorevTarih" required>
+                        </div>
+                        <div>
+                            <label for="gorevSaat">Saat</label>
+                            <input type="time" id="gorevSaat">
+                        </div>
+                    </div>
+                    <div class="form-satir">
+                        <div>
+                            <label for="gorevOncelik">Öncelik</label>
+                            <select id="gorevOncelik">
+                                <option value="yuksek">Yüksek</option>
+                                <option value="orta" selected>Orta</option>
+                                <option value="dusuk">Düşük</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="gorevKategori">Kategori</label>
+                            <select id="gorevKategori">
+                                <option value="okul">Okul</option>
+                                <option value="spor">Spor</option>
+                                <option value="kisisel">Kişisel</option>
+                                <option value="diger" selected>Diğer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="buton-grup">
+                        <button type="submit" class="buton" id="kaydetButonu">Görevi Ekle</button>
+                        <!-- Vazgeç butonu sadece düzenleme sırasında görünür -->
+                        <button type="button" class="buton ikincil" id="vazgecButonu" hidden>Vazgeç</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Seçilen günün görev listesi -->
+            <section class="kart">
+                <div class="form-satir tarih-secici">
+                    <div>
+                        <label for="listeTarihi">Gösterilen gün</label>
+                        <input type="date" id="listeTarihi">
+                    </div>
+                    <div>
+                        <button type="button" class="buton ikincil" id="bugunButonu">Bugüne Dön</button>
+                    </div>
+                </div>
+                <div class="buton-grup alt-bosluk">
+                    <!-- Dünden tamamlanmayan görevleri bugüne taşır -->
+                    <button type="button" class="buton ikincil" id="tasiButonu">Dünden Kalanları Bugüne Taşı</button>
+                </div>
+                <h2 id="listeBaslik">Görevler</h2>
+                <p class="kucuk-yazi alt-bosluk" id="listeOzet"></p>
+
+                <!-- Arama ve filtre -->
+                <div class="form-satir filtre-satiri">
+                    <input type="text" id="aramaKutusu" placeholder="Görevlerde ara..." aria-label="Görevlerde ara">
+                    <select id="durumFiltresi" class="filtre-secici" aria-label="Duruma göre filtrele">
+                        <option value="hepsi">Tümü</option>
+                        <option value="bekleyen">Bekleyen</option>
+                        <option value="tamamlanan">Tamamlanan</option>
+                    </select>
+                </div>
+                <ul class="gorev-listesi" id="gorevListesi"></ul>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="alt-bilgi">Rutinim - Günlük Program ve Haftalık Rutin Takibi</footer>
+
+    <script src="js/ortak.js"></script>
+    <script src="js/gunluk.js"></script>
+</body>
+</html>

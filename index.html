@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutinim - Ana Sayfa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Üst menü: bütün sayfalarda aynı -->
+    <header class="ust-menu">
+        <div class="ust-menu-ic">
+            <a href="index.html" class="logo">Rutin<span>im</span></a>
+            <nav class="menu">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="gunluk.html">Günlük Program</a>
+                <a href="haftalik.html">Haftalık Rutin</a>
+                <a href="istatistik.html">İstatistikler</a>
+                <button type="button" id="temaButonu" class="tema-butonu"></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="icerik">
+
+        <!-- Karşılama alanı: selamlama ve tarih JavaScript ile yazılır -->
+        <section class="karsilama">
+            <h1 id="selamlama">Merhaba!</h1>
+            <p id="bugunTarihi"></p>
+            <p class="soz" id="gunlukSoz"></p>
+            <p class="seri-yazisi" id="seriYazisi"></p>
+            <div class="buton-grup">
+                <a href="gunluk.html" class="buton">+ Görev Ekle</a>
+                <a href="haftalik.html" class="buton ikincil">Haftalık Programa Git</a>
+            </div>
+        </section>
+
+        <!-- Bugünün görev özeti -->
+        <section class="izgara">
+            <div class="kart sayi-kutusu">
+                <span class="etiket">Bugünkü Görevler</span>
+                <span class="sayi mavi" id="toplamGorev">0</span>
+            </div>
+            <div class="kart sayi-kutusu">
+                <span class="etiket">Tamamlanan</span>
+                <span class="sayi yesil" id="tamamlananGorev">0</span>
+            </div>
+            <div class="kart sayi-kutusu">
+                <span class="etiket">Bekleyen</span>
+                <span class="sayi turuncu" id="bekleyenGorev">0</span>
+            </div>
+        </section>
+
+        <!-- Haftalık ilerleme göstergesi -->
+        <section class="kart">
+            <h2>Haftalık İlerleme</h2>
+            <div class="ilerleme">
+                <div class="ilerleme-dolu" id="haftalikCubuk"></div>
+            </div>
+            <p class="kucuk-yazi" id="haftalikYazi"></p>
+        </section>
+
+        <div class="iki-sutun">
+            <!-- Sıradaki görevler -->
+            <section class="kart">
+                <h2>Sıradaki Görevler</h2>
+                <ul class="gorev-listesi" id="siradakiGorevler"></ul>
+            </section>
+
+            <!-- Bugünün rutinleri -->
+            <section class="kart">
+                <h2 id="rutinBaslik">Bugünün Rutinleri</h2>
+                <ul class="gorev-listesi" id="bugununRutinleri"></ul>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="alt-bilgi">Rutinim - Günlük Program ve Haftalık Rutin Takibi</footer>
+
+    <!-- Önce ortak fonksiyonlar, sonra bu sayfanın kodları yüklenir -->
+    <script src="js/ortak.js"></script>
+    <script src="js/anasayfa.js"></script>
+</body>
+</html>

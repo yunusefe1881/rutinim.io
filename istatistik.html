@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutinim - İstatistikler</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="ust-menu">
+        <div class="ust-menu-ic">
+            <a href="index.html" class="logo">Rutin<span>im</span></a>
+            <nav class="menu">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="gunluk.html">Günlük Program</a>
+                <a href="haftalik.html">Haftalık Rutin</a>
+                <a href="istatistik.html">İstatistikler</a>
+                <button type="button" id="temaButonu" class="tema-butonu"></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="icerik">
+
+        <div class="sayfa-basligi">
+            <h1>İstatistikler</h1>
+            <p>Bugün ve bu hafta ne kadar ilerlediğini gör.</p>
+        </div>
+
+        <!-- Özet sayılar -->
+        <section class="izgara">
+            <div class="kart sayi-kutusu">
+                <span class="etiket">Bugün Tamamlanan Görev</span>
+                <span class="sayi yesil" id="bugunTamamlanan">0</span>
+            </div>
+            <div class="kart sayi-kutusu">
+                <span class="etiket">Bugün Bekleyen Görev</span>
+                <span class="sayi turuncu" id="bugunBekleyen">0</span>
+            </div>
+            <div class="kart sayi-kutusu">
+                <span class="etiket">Haftalık Tamamlanma</span>
+                <span class="sayi mavi" id="haftalikYuzde">%0</span>
+                <div class="ilerleme">
+                    <div class="ilerleme-dolu" id="haftalikCubuk"></div>
+                </div>
+                <span class="kucuk-yazi" id="haftalikDetay"></span>
+            </div>
+            <div class="kart sayi-kutusu">
+                <span class="etiket">🔥 Günlük Seri</span>
+                <span class="sayi turuncu" id="seriSayisi">0</span>
+                <span class="kucuk-yazi">Art arda tüm görevlerin tamamlandığı gün</span>
+            </div>
+        </section>
+
+        <!-- Gün gün çubuk grafiği (görev + rutin) -->
+        <section class="kart">
+            <h2>Bu Hafta Gün Gün Tamamlanma</h2>
+            <p class="kucuk-yazi">Her günün görevleri ve rutinleri birlikte hesaplanır.</p>
+            <div class="grafik" id="grafik"></div>
+        </section>
+
+        <!-- Tamamlanan ve bekleyen görevler -->
+        <div class="iki-sutun">
+            <section class="kart">
+                <h2>Tamamlananlar <span class="etiket-yesil" id="tamamlananSayi">0</span></h2>
+                <ul class="gorev-listesi" id="tamamlananListe"></ul>
+            </section>
+            <section class="kart">
+                <h2>Bekleyenler <span class="etiket-turuncu" id="bekleyenSayi">0</span></h2>
+                <ul class="gorev-listesi" id="bekleyenListe"></ul>
+            </section>
+        </div>
+
+        <!-- Verileri sıfırlama -->
+        <section class="kart">
+            <h2>Verileri Sıfırla</h2>
+            <p class="kucuk-yazi alt-bosluk">
+                Bütün görevler ve rutinler kalıcı olarak silinir. Bu işlem geri alınamaz.
+            </p>
+            <button type="button" class="buton tehlike" id="sifirlaButonu">Tüm Verileri Sil</button>
+        </section>
+
+    </main>
+
+    <footer class="alt-bilgi">Rutinim - Günlük Program ve Haftalık Rutin Takibi</footer>
+
+    <script src="js/ortak.js"></script>
+    <script src="js/istatistik.js"></script>
+</body>
+</html>
